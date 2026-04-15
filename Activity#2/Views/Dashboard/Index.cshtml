@@ -1,0 +1,133 @@
+﻿@model Activity_2.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h3 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h3>
+
+<!-- Role Badge -->
+<div class="mb-3">
+    <span class="badge bg-@(Model.Role == "Admin" ? "danger" : "secondary") fs-6">
+        @Model.Role Dashboard
+    </span>
+    <span class="ms-2 text-muted">Welcome, <strong>@Model.UserName</strong>!</span>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <h6>Total Users</h6>
+                <h3>@Model.TotalUsers</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body">
+                <h6>Total Credits</h6>
+                <h3>₱@Model.TotalCredits.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow">
+            <div class="card-body">
+                <h6>Total Debits</h6>
+                <h3>₱@Model.TotalDebits.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-dark shadow">
+            <div class="card-body">
+                <h6>Balance</h6>
+                <h3>₱@Model.Balance.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Transactions -->
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-clock-history"></i> Recent Transactions
+    </div>
+    <div class="card-body">
+        @if (Model.RecentTransactions.Count == 0)
+        {
+            <p class="text-muted">No transactions found.</p>
+        }
+        else
+        {
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tx in Model.RecentTransactions)
+                    {
+                        <tr>
+                            <td>@tx.Id</td>
+                            <td>@tx.Date.ToString("MM/dd/yyyy")</td>
+                            <td>@tx.Description</td>
+                            <td>@tx.Category</td>
+                            <td>
+                                <span class="badge bg-@(tx.Type == "Credit" ? "success" : "danger")">
+                                    @tx.Type
+                                </span>
+                            </td>
+                            <td>₱@tx.Amount.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<!-- Admin Only: All Users -->
+@if (Model.Role == "Admin")
+{
+    <div class="card shadow mt-4">
+        <div class="card-header bg-danger text-white">
+            <i class="bi bi-people"></i> All Registered Users (Admin Only)
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Role</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.AllUsers)
+                    {
+                        <tr>
+                            <td>@user.Id</td>
+                            <td>@user.Name</td>
+                            <td>@user.Email</td>
+                            <td>@user.Age</td>
+                            <td><span class="badge bg-@(user.Role == "Admin" ? "danger" : "secondary")">@user.Role</span></td>
+                            <td>@user.RegisteredAt.ToString("MM/dd/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

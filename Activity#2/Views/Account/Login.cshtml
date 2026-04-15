@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div style="position:fixed; top:0; left:0; width:100vw; height:100vh; display:flex; margin:0; padding:0;">
+
+    <!-- LEFT: Login Form -->
+    <div style="width:420px; background:white; display:flex; flex-direction:column;
+                justify-content:center; padding:50px 40px;">
+
+        <div class="mb-4">
+            <h2 class="fw-bold">Welcome Back 👋</h2>
+            <p class="text-muted">Sign in to your account</p>
+        </div>
+
+        <form asp-action="Login" asp-controller="Account" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" name="email" class="form-control form-control-lg"
+                       placeholder="Enter email" required />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" name="password" class="form-control form-control-lg"
+                       placeholder="Enter password" required />
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-lg"
+                        style="background-color:#1a3a5c; color:white;">
+                    Sign In
+                </button>
+            </div>
+        </form>
+
+        <p class="text-center text-muted small">
+            No account? <a href="/Account/Register">Register here</a>
+        </p>
+
+        <hr />
+        <p class="text-muted text-center" style="font-size:0.8rem;">
+            🔑 <strong>admin@demo.com</strong> / Admin123 <br />
+            🔑 <strong>guest@demo.com</strong> / Guest123
+        </p>
+    </div>
+
+    <!-- RIGHT: University Color Panel -->
+    <div style="flex:1; background: linear-gradient(135deg, #1a3a5c 0%, #2e6da4 60%, #1a3a5c 100%);
+                display:flex; flex-direction:column; justify-content:center;
+                align-items:center; color:white; text-align:center; padding:40px;">
+
+        <div style="font-size:5rem;">🎓</div>
+        <h1 class="fw-bold mt-3" style="font-size:2.5rem;">Activity #2</h1>
+        <p class="mt-2" style="font-size:1.1rem; opacity:0.85;">
+            ASP.NET Core MVC Application
+        </p>
+        <p style="opacity:0.65; font-size:0.9rem; margin-top:10px;">
+            Data Entry · Dashboard · Transactions
+        </p>
+
+    </div>
+
+</div>
