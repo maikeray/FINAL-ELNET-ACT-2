@@ -12,9 +12,7 @@ namespace Activity_2.Controllers
             var role = HttpContext.Session.GetString("UserRole") ?? "Guest";
             var email = HttpContext.Session.GetString("UserEmail") ?? "";
 
-            var transactions = role == "Admin"
-                ? DataStore.Transactions.AsQueryable()
-                : DataStore.Transactions.Where(t => t.CreatedBy == email).AsQueryable();
+            var transactions = DataStore.Transactions.AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
                 transactions = transactions.Where(t =>
